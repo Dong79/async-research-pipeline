@@ -1,0 +1,10 @@
+services:
+  research-server:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./.runs:/app/.runs
+    restart: unless-stopped
