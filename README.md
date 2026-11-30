@@ -68,7 +68,20 @@ research-server                      # web UI on http://localhost:8000
 Any OpenAI-compatible provider works (OpenAI, DeepSeek, Qwen, OpenRouter, Ollama...): set
 `LLM_BASE_URL` and `LLM_MODEL` in `.env`. Use a non-reasoning chat model.
 
-## Execution timeline
+## Run With Docker
+
+Docker Compose builds the service and starts the web UI on `http://localhost:8000`.
+
+```bash
+cp .env.example .env
+# Add your LLM_API_KEY and provider settings to .env.
+docker compose up --build
+```
+
+Check the service with `curl http://localhost:8000/`. Run `docker compose down` to stop it.
+The local `.runs` directory is mounted into the container, so checkpoints survive restarts.
+
+## Execution Timeline
 
 ![Sequential vs parallel DAG timeline](docs/timeline.svg)
 
